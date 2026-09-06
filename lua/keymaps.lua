@@ -6,8 +6,12 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition)
 vim.keymap.set("n", "K", vim.lsp.buf.hover)
 vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
-vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end)
-vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end)
+vim.keymap.set("n", "[d", function()
+	vim.diagnostic.jump({ count = -1 })
+end)
+vim.keymap.set("n", "]d", function()
+	vim.diagnostic.jump({ count = 1 })
+end)
 
 -- Envoie tous les diagnostics dans la quickfix list
 vim.keymap.set("n", "<leader>dq", function()
@@ -34,17 +38,27 @@ local function cargo_float(cmd, label)
 		vim.notify("toggleterm not loaded", vim.log.levels.ERROR)
 		return
 	end
-	toggleterm.Terminal:new({
-		cmd = "echo '> " .. label .. "' && " .. cmd,
-		direction = "float",
-		close_on_exit = false,
-	}):toggle()
+	toggleterm.Terminal
+		:new({
+			cmd = "echo '> " .. label .. "' && " .. cmd,
+			direction = "float",
+			close_on_exit = false,
+		})
+		:toggle()
 end
 
-vim.keymap.set("n", "<leader>rb", function() cargo_float("cargo build", "cargo build") end)
-vim.keymap.set("n", "<leader>rr", function() cargo_float("cargo run", "cargo run") end)
-vim.keymap.set("n", "<leader>rt", function() cargo_float("cargo test", "cargo test") end)
-vim.keymap.set("n", "<leader>rf", function() cargo_float("cargo fmt", "cargo fmt") end)
+vim.keymap.set("n", "<leader>rb", function()
+	cargo_float("cargo build", "cargo build")
+end)
+vim.keymap.set("n", "<leader>rr", function()
+	cargo_float("cargo run", "cargo run")
+end)
+vim.keymap.set("n", "<leader>rt", function()
+	cargo_float("cargo test", "cargo test")
+end)
+vim.keymap.set("n", "<leader>rf", function()
+	cargo_float("cargo fmt", "cargo fmt")
+end)
 
 -- Commentaires (C-/ ou C-_ selon le terminal)
 local function comment_line()
@@ -59,6 +73,7 @@ vim.keymap.set("n", "<C-/>", comment_line)
 vim.keymap.set("n", "<C-_>", comment_line)
 vim.keymap.set("x", "<C-/>", comment_selection)
 vim.keymap.set("x", "<C-_>", comment_selection)
+vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename symbol" })
 
 vim.keymap.set("i", "<C-_>", function()
 	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
