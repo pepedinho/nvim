@@ -21,3 +21,5 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "WinLeave" }, {
 		end
 	end,
 })
+
+require("zig_comptime").setup()

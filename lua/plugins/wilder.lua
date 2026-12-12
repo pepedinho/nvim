@@ -26,7 +26,7 @@ return {
 				},
 				highlighter = wilder.basic_highlighter(),
 				reverse = 0, -- Menu expands UPWARDS above the bottom cmdline
-				left = { " ", wilder.popupmenu_devicons() },
+				left = { " " },
 				right = { " ", wilder.popupmenu_scrollbar() },
 			}))
 		)
