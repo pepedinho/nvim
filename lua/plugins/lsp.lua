@@ -9,7 +9,7 @@ return {
 		"williamboman/mason-lspconfig.nvim",
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "rust_analyzer", "lua_ls", "wgsl_analyzer", "clangd", "bacon_ls" },
+				ensure_installed = { "rust_analyzer", "lua_ls", "wgsl_analyzer", "clangd", "bacon_ls", "nil_ls" },
 				automatic_installation = true,
 			})
 		end,
@@ -70,6 +70,8 @@ return {
 					},
 				},
 			})
+
+			vim.lsp.enable("nil_ls")
 
 			vim.lsp.config("wgsl_analyzer", {
 				capabilities = capabilities,
